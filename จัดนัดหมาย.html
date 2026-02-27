@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ใบจัดเตรียมอะไหล่เช็คระยะนัดหมาย - บริษัท วี กรุ๊ป เอไอ พิษณุโลก จำกัด</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #f4f7f9; }
+        @media print { 
+            .no-print { display: none !important; } 
+            body { background: white; padding: 0; } 
+            .main-container { box-shadow: none !important; border: none !important; width: 100% !important; max-width: 100% !important; }
+            .action-col { display: none !important; }
+            input, select { border: none !important; appearance: none; -webkit-appearance: none; background: transparent !important; color: black !important; opacity: 1 !important; }
+            .bg-slate-50 { background-color: transparent !important; border: 1px solid #eee; }
+            .placeholder-print::placeholder { color: transparent; }
+        }
+        .edit-input { width: 100%; border-bottom: 2px solid #3b82f6; outline: none; background: #eff6ff; padding: 2px 4px; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="pdf-content" class="max-w-6xl mx-auto bg-white shadow-2xl rounded-3xl border border-gray-200 overflow-hidden main-container">
+        <div class="bg-slate-900 p-8 flex justify-between items-center border-b-4 border-blue-600">
+            <div class="text-white">
+                <h1 class="text-2xl font-bold tracking-wide uppercase mb-1">ใบจัดเตรียมอะไหล่เช็คระยะนัดหมาย</h1>
+                <p class="text-blue-400 text-sm font-medium">ศูนย์บริการมาตรฐาน GAC Thailand.</p>
+            </div>
+            <div class="text-right">
+                <span class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold block mb-1">
+                    บริษัท วี กรุ๊ป เอไอ พิษณุโลก จำกัด (AION)
+                </span>
+                <p class="text-slate-400 text-[10px] uppercase tracking-widest">V Group AI Phitsanulok Co., Ltd.</p>
+            </div>
+        </div>
+
+        <div class="p-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                <div class="space-y-1">
+                    <label class="block text-xs font-black text-slate-500 uppercase tracking-tighter">ชื่อลูกค้า (Customer Name)</label>
+                    <input type="text" id="custName" placeholder="กรอกชื่อลูกค้า" class="w-full bg-transparent border-b border-slate-300 py-1 focus:border-blue-500 outline-none font-semibold text-slate-800 placeholder-print">
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-xs font-black text-slate-500 uppercase tracking-tighter">รุ่นรถ (Model)</label>
+                    <select id="carModel" onchange="calculateMaintenance()" class="w-full bg-transparent border-b border-slate-300 py-1 font-bold text-blue-700 outline-none cursor-pointer">
+                        <option value="" disabled selected>-- เลือกรุ่นรถ --</option>
+                        <option value="AION Y Plus">AION Y Plus</option>
+                        <option value="AION ES (ทั่วไป)">AION ES (ทั่วไป)</option>
+                        <option value="AION ES (Taxi)">AION ES (Taxi)</option>
+                        <option value="Hyptec HT">Hyptec HT</option>
+                        <option value="AION V">AION V</option>
+                        <option value="AION UT">AION UT</option>
+                    </select>
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-xs font-black text-slate-500 uppercase tracking-tighter">เช็คระยะ (Service Interval)</label>
+                    <select id="kmSelect" onchange="calculateMaintenance()" class="w-full bg-transparent border-b border-slate-300 py-1 font-bold text-emerald-600 outline-none cursor-pointer text-lg">
+                         <option value="" disabled selected>-- เลือกเลขไมล์ --</option>
+                    </select>
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-xs font-black text-slate-500 uppercase tracking-tighter">ทะเบียนรถ (License Plate)</label>
+                    <input type="text" placeholder="กรอกทะเบียนรถ" class="w-full bg-transparent border-b border-slate-300 py-1 focus:border-blue-500 outline-none font-semibold text-slate-800 placeholder-print">
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-xs font-black text-slate-500 uppercase tracking-tighter">หมายเลขตัวถัง (VIN)</label>
+                    <input type="text" placeholder="กรอกหมายเลขตัวถัง" class="w-full bg-transparent border-b border-slate-300 py-1 focus:border-blue-500 outline-none font-semibold text-slate-800 uppercase tracking-wider placeholder-print">
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-xs font-black text-slate-500 uppercase tracking-tighter">หมายเลขเครื่องยนต์ (Engine No.)</label>
+                    <input type="text" placeholder="กรอกหมายเลขเครื่องยนต์" class="w-full bg-transparent border-b border-slate-300 py-1 focus:border-blue-500 outline-none font-semibold text-slate-800 uppercase tracking-wider placeholder-print">
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-xs font-black text-slate-500 uppercase tracking-tighter">วันที่เข้ารับบริการ (Service Date)</label>
+                    <input type="date" id="serviceDate" class="w-full bg-transparent border-b border-slate-300 py-1 focus:border-blue-500 outline-none font-semibold text-slate-800">
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-end mb-4 gap-4">
+                <div class="border-l-4 border-blue-600 pl-4">
+                    <h2 class="text-xl font-bold text-slate-800">รายการอะไหล่ที่ต้องเตรียม</h2>
+                    <p class="text-xs text-slate-500">ตรวจสอบและเบิกอะไหล่ตามรายการด้านล่าง</p>
+                </div>
+                <button onclick="addNewManualRow()" class="no-print bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-emerald-100 flex items-center gap-2 transition-all active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4" /></svg>
+                    เพิ่มรายการพิเศษ
+                </button>
+            </div>
+
+            <div class="border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                <table class="w-full border-collapse bg-white">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-xs text-slate-600 uppercase">
+                        <tr class="text-left">
+                            <th class="px-6 py-5 font-black w-1/4">เบอร์อะไหล่ (Part Number)</th>
+                            <th class="px-6 py-5 font-black w-2/4">รายการ (Description)</th>
+                            <th class="px-6 py-5 font-black text-center w-1/6">จำนวน (Qty)</th>
+                            <th class="px-6 py-5 font-black text-center action-col no-print w-1/6">จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="partsTableBody" class="divide-y divide-slate-100">
+                        <tr>
+                            <td colspan="4" class="px-6 py-10 text-center text-slate-400 italic">กรุณาเลือกรุ่นรถและระยะทาง</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-12 flex flex-col md:flex-row justify-between items-center gap-4 no-print">
+                <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest italic">* รายการอะไหล่อ้างอิงตามคู่มือมาตรฐานเทคนิคของ GAC Thailand. </p>
+                <div class="flex gap-4">
+                    <button onclick="exportToPDF()" class="px-10 py-3 bg-red-600 text-white rounded-2xl font-bold shadow-xl shadow-red-100 hover:bg-red-700 transition-all flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                        บันทึกเป็น PDF
+                    </button>
+                    <button onclick="window.print()" class="px-10 py-3 border-2 border-slate-200 rounded-2xl font-bold text-slate-600 hover:bg-slate-50 transition-all flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+                        พิมพ์เอกสาร
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // กำหนดวันที่ปัจจุบันเป็นค่าเริ่มต้น
+        document.getElementById('serviceDate').valueAsDate = new Date();
+
+        // Database
+        const maintenanceDB = {
+            "AION Y Plus": [
+                { id: '8105005AVNSA01', name: 'ไส้กรองแอร์PM2.5 "Aion Y Plus" (FILTER,PM2.5,AION Y PLUS)', interval: 10000, startAt: 20000, qty: 1 },
+                { id: '5190130242', name: 'น้ำยาหล่อเย็น 4 ลิตร (COOLANT (LARGE BOTTLE) )', interval: 40000, startAt: 40000, qty: 2 },
+                { id: '5190130251', name: 'น้ำมันเบรค (DOT4) 1 ลิตร (AION BRAKE FLUID)', interval: 40000, startAt: 40000, qty: 1 },
+                { id: '5190130261', name: 'น้ำมันเกียร์และเฟืองทดรอบ AION Y Plus , ES ( GEAR OIL ) MOTF TS-1', interval: 60000, startAt: 60000, qty: 2 }
+            ],
+            "AION ES (ทั่วไป)": [
+                { id: '8105005ARDS31S', name: 'ไส้กรองแอร์PM2.5 "Aion ES" (FILTER,PM2.5,AION ES)', interval: 10000, startAt: 20000, qty: 1 },
+                { id: '5190130242', name: 'น้ำยาหล่อเย็น 4 ลิตร (COOLANT (LARGE BOTTLE) )', interval: 40000, startAt: 40000, qty: 2 },
+                { id: '5190130251', name: 'น้ำมันเบรค (DOT4) 1 ลิตร (AION BRAKE FLUID)', interval: 40000, startAt: 40000, qty: 1 },
+                { id: '5190130261', name: 'น้ำมันเกียร์และเฟืองทดรอบ AION Y Plus , ES ( GEAR OIL ) MOTF TS-1', interval: 60000, startAt: 60000, qty: 2 }
+            ],
+            "AION ES (Taxi)": [
+                { id: '8105005ARDS31S', name: 'ไส้กรองแอร์PM2.5 "Aion ES" (FILTER,PM2.5,AION ES)', interval: 30000, startAt: 30000, qty: 1 },
+                { id: '5190130242', name: 'น้ำยาหล่อเย็น 4 ลิตร (COOLANT (LARGE BOTTLE) )', interval: 60000, startAt: 60000, qty: 2 },
+                { id: '5190130251', name: 'น้ำมันเบรค (DOT4) 1 ลิตร (AION BRAKE FLUID)', interval: 60000, startAt: 60000, qty: 1 },
+                { id: '5190130261', name: 'น้ำมันเกียร์และเฟืองทดรอบ AION Y Plus , ES ( GEAR OIL ) MOTF TS-1', interval: 60000, startAt: 60000, qty: 2 },
+                { id: '3560010ARD0000', name: 'ปั๊มสุญญากาศไฟฟ้า Aion ES (PUMP,ELEC VACUUM)', interval: 210000, startAt: 210000, qty: 1 }
+            ],
+            "Hyptec HT": [
+                { id: '8105005CRDS023', name: 'ไส้กรองแอร์PM2.5 "Hyptec HT" (PM2.5 AIR FILTER, Hyptec HT)', interval: 20000, startAt: 20000, qty: 1 },
+                { id: '5190130242', name: 'น้ำยาหล่อเย็น 4 ลิตร (COOLANT (LARGE BOTTLE) )', interval: 40000, startAt: 40000, qty: 4 },
+                { id: '5190130251', name: 'น้ำมันเบรค (DOT4) 1 ลิตร (AION BRAKE FLUID)', interval: 40000, startAt: 40000, qty: 1 },
+                { id: '5230040199', name: 'น้ำมันเกียร์และเฟืองทดรอบ Hyptec HT ใช้กับมอเตอร์TZ220XYX3T24 , Aion UT ใช้กับมอเตอร์TZ180XS135 , AION V ( GEAR OIL ) IDU MS 304', interval: 60000, startAt: 60000, qty: 1 },
+                { id: '5230040200', name: 'น้ำมันเกียร์และเฟืองทดรอบ Hyptec HT ใช้กับมอเตอร์TZ190XY105 , Aion UT ใช้กับมอเตอร์TZ180XS134 ( GEAR OIL ) IDU BOT 805C', interval: 60000, startAt: 60000, qty: 1 }
+            ],
+            "AION V": [
+                { id: '8105005CVNS204', name: 'ไส้กรองแอร์PM2.5 "Aion V , UT" (PM2.5 AIR FILTER, Aion V, UT)', interval: 10000, startAt: 20000, qty: 2 },
+                { id: '5190130242', name: 'น้ำยาหล่อเย็น 4 ลิตร (COOLANT (LARGE BOTTLE) )', interval: 40000, startAt: 40000, qty: 3 },
+                { id: '5190130251', name: 'น้ำมันเบรค (DOT4) 1 ลิตร (AION BRAKE FLUID)', interval: 40000, startAt: 40000, qty: 1 },
+                { id: '5230040199', name: 'น้ำมันเกียร์และเฟืองทดรอบ Hyptec HT ใช้กับมอเตอร์TZ220XYX3T24 , Aion UT ใช้กับมอเตอร์TZ180XS135 , AION V ( GEAR OIL ) IDU MS 304', interval: 60000, startAt: 60000, qty: 2 }
+            ],
+            "AION UT": [
+                { id: '8105005CVNS204', name: 'ไส้กรองแอร์PM2.5 "Aion V , UT" (PM2.5 AIR FILTER, Aion V, UT)', interval: 10000, startAt: 20000, qty: 2 },
+                { id: '5190130242', name: 'น้ำยาหล่อเย็น 4 ลิตร (COOLANT (LARGE BOTTLE) )', interval: 40000, startAt: 40000, qty: 2 },
+                { id: '5190130251', name: 'น้ำมันเบรค (DOT4) 1 ลิตร (AION BRAKE FLUID)', interval: 40000, startAt: 40000, qty: 1 },
+                { id: '5230040199', name: 'น้ำมันเกียร์และเฟืองทดรอบ Hyptec HT ใช้กับมอเตอร์TZ220XYX3T24 , Aion UT ใช้กับมอเตอร์TZ180XS135 , AION V ( GEAR OIL ) IDU MS 304', interval: 60000, startAt: 60000, qty: 1 },
+                { id: '5230040200', name: 'น้ำมันเกียร์และเฟืองทดรอบ Hyptec HT ใช้กับมอเตอร์TZ190XY105 , Aion UT ใช้กับมอเตอร์TZ180XS134 ( GEAR OIL ) IDU BOT 805C', interval: 60000, startAt: 60000, qty: 1 }
+            ]
+        };
+
+        const kmSelect = document.getElementById('kmSelect');
+        for (let km = 10000; km <= 500000; km += 10000) {
+            let option = document.createElement('option');
+            option.value = km;
+            option.textContent = km.toLocaleString() + ' KM.';
+            kmSelect.appendChild(option);
+        }
+
+        function calculateMaintenance() {
+            const model = document.getElementById('carModel').value;
+            const currentKm = parseInt(document.getElementById('kmSelect').value);
+            const tableBody = document.getElementById('partsTableBody');
+            if (!model || isNaN(currentKm)) return;
+            tableBody.innerHTML = ""; 
+            const modelData = maintenanceDB[model];
+            let found = false;
+            if (modelData) {
+                modelData.forEach(part => {
+                    if (currentKm >= part.startAt && (currentKm % part.interval === 0)) {
+                        addRow(part.id, part.name, part.qty);
+                        found = true;
+                    }
+                });
+            }
+            if (!found) tableBody.innerHTML = '<tr><td colspan="4" class="px-6 py-10 text-center text-slate-400 italic">ไม่มีรายการอะไหล่ต้องเปลี่ยนในระยะนี้</td></tr>';
+        }
+
+        function addRow(id = "", name = "", qty = 1) {
+            const table = document.getElementById('partsTableBody');
+            const newRow = document.createElement('tr');
+            newRow.className = "hover:bg-slate-50 transition-colors";
+            newRow.innerHTML = `
+                <td class="px-6 py-4 font-mono text-sm text-blue-800 part-id">${id}</td>
+                <td class="px-6 py-4 text-slate-700 part-name font-medium">${name}</td>
+                <td class="px-6 py-4 text-center font-bold text-slate-900 part-qty">${qty}</td>
+                <td class="px-6 py-4 text-center action-col no-print flex justify-center gap-2">
+                    <button onclick="editRow(this)" class="text-blue-500 p-2 rounded-lg hover:bg-blue-100"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg></button>
+                    <button onclick="deleteRow(this)" class="text-red-400 p-2 rounded-lg hover:bg-red-100"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg></button>
+                </td>`;
+            table.appendChild(newRow);
+        }
+
+        function editRow(btn) {
+            const row = btn.closest('tr');
+            const idCell = row.querySelector('.part-id');
+            const nameCell = row.querySelector('.part-name');
+            const qtyCell = row.querySelector('.part-qty');
+            const actionCell = row.querySelector('.action-col');
+            idCell.innerHTML = `<input type="text" class="edit-input" value="${idCell.innerText}">`;
+            nameCell.innerHTML = `<input type="text" class="edit-input" value="${nameCell.innerText}">`;
+            qtyCell.innerHTML = `<input type="number" class="edit-input w-16 text-center" value="${qtyCell.innerText}">`;
+            actionCell.innerHTML = `<button onclick="saveRow(this)" class="text-green-600 p-2 rounded-lg hover:bg-green-100"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M5 13l4 4L19 7" /></svg></button>`;
+        }
+
+        function saveRow(btn) {
+            const row = btn.closest('tr');
+            const inputs = row.querySelectorAll('input');
+            row.querySelector('.part-id').innerText = inputs[0].value;
+            row.querySelector('.part-name').innerText = inputs[1].value;
+            row.querySelector('.part-qty').innerText = inputs[2].value;
+            row.querySelector('.action-col').innerHTML = `
+                <button onclick="editRow(this)" class="text-blue-500 p-2 rounded-lg hover:bg-blue-100"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg></button>
+                <button onclick="deleteRow(this)" class="text-red-400 p-2 rounded-lg hover:bg-red-100"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg></button>`;
+        }
+
+        function deleteRow(btn) { if(confirm('ลบรายการนี้?')) btn.closest('tr').remove(); }
+
+        function addNewManualRow() {
+            const table = document.getElementById('partsTableBody');
+            if(table.innerText.includes("เลือกรุ่น")) table.innerHTML = "";
+            addRow("รหัสอะไหล่...", "ชื่อรายการ...", 1);
+            editRow(document.querySelector('#partsTableBody tr:last-child .text-blue-500'));
+        }
+
+        function exportToPDF() {
+            const element = document.getElementById('pdf-content');
+            const custName = document.getElementById('custName').value || 'Customer';
+            
+            const opt = {
+                margin: [0, 0, 0, 0], 
+                filename: `ใบเตรียมอะไหล่_${custName}.pdf`,
+                image: { type: 'jpeg', quality: 1 },
+                html2canvas: { 
+                    scale: 2, 
+                    useCORS: true, 
+                    letterRendering: true,
+                    scrollY: 0
+                },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            const buttons = document.querySelectorAll('.no-print');
+            buttons.forEach(b => b.style.display = 'none');
+            element.classList.remove('rounded-3xl', 'max-w-6xl', 'mx-auto', 'shadow-2xl');
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                buttons.forEach(b => b.style.display = 'flex');
+                element.classList.add('rounded-3xl', 'max-w-6xl', 'mx-auto', 'shadow-2xl');
+            });
+        }
+    </script>
+</body>
+</html>
